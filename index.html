@@ -9,9 +9,11 @@
   <link rel="stylesheet" href="studio.css">
   <script defer src="boroughs.js"></script>
   <script defer src="collection.js"></script>
+  <script defer src="starfield.js"></script>
   <script defer src="studio.js"></script>
 </head>
-<body>
+<body data-page="intro">
+<canvas id="stars" aria-hidden="true"></canvas>
 <svg class="defs" xmlns="http://www.w3.org/2000/svg" aria-hidden="true">
   <symbol id="arrow" viewBox="0 0 24 24"><path d="M5 19 19 5M5 5h14v14"/></symbol>
   <symbol id="globe" viewBox="0 0 32 32"><circle cx="16" cy="16" r="14"/><ellipse cx="16" cy="16" rx="6.6" ry="14"/><path d="M2 16h28M5 7.5q11 5 22 0M5 24.5q11-5 22 0"/></symbol>
@@ -20,12 +22,26 @@
   <symbol id="cup" viewBox="0 0 32 32"><path d="M3 12h20v4a10 10 0 0 1-20 0zM23 13h3a4 4 0 0 1 0 8h-4M2 29h24M8 8c3-2-2-3 1-6M14 8c3-2-2-3 1-6M20 8c3-2-2-3 1-6"/></symbol>
 </svg>
 <header>
-  <a href="#home" class="brand" aria-label="Leo Hussain home"><svg viewBox="0 0 65 32" aria-hidden="true"><path fill="currentColor" d="M7 1h8L10 24h12l-1.5 7H.5zM29 1h8l-2.5 11h11L48 1h8l-6.5 30h-8L44 19H33l-2.5 12h-8z"/><circle fill="#fb5026" cx="59" cy="27" r="4.5"/></svg></a>
+  <a href="#intro" class="brand" aria-label="Leo Hussain home"><svg viewBox="0 0 65 32" aria-hidden="true"><path fill="currentColor" d="M7 1h8L10 24h12l-1.5 7H.5zM29 1h8l-2.5 11h11L48 1h8l-6.5 30h-8L44 19H33l-2.5 12h-8z"/><circle fill="#fb5026" cx="59" cy="27" r="4.5"/></svg></a>
   <span class="clock"><i></i> London, UK &nbsp; <time></time></span>
-  <nav><a class="back" href="#home">← Index</a><button data-open="about">About</button><button data-open="contact">Contact <svg><use href="#arrow"/></svg></button></nav>
+  <nav><a class="projects" href="#home">Projects</a><a class="back" href="#home">← Index</a><button data-open="about">About</button><button data-open="contact">Contact <svg><use href="#arrow"/></svg></button></nav>
 </header>
 <main>
-  <section id="home">
+  <section id="intro">
+    <div class="opening">
+      <h1>The creative<br>adult is the child<br>who survived<span>.</span></h1>
+      <p>Hi, I’m Leo, a GIS developer, artist &amp; writer based in London.</p>
+      <a class="cta" href="#home">Explore projects <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M2 12h19m-8-8 8 8-8 8"/></svg></a>
+    </div>
+    <div class="insignia">
+      <div class="crest" role="img" aria-label="Hussain crest with a crowned H between two lions"></div>
+      <span>51.5074° N &nbsp; 0.1278° W</span>
+    </div>
+    <button id="motion" aria-label="Pause stars" title="Pause stars" hidden>
+      <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M7 5v14M17 5v14"/></svg>
+    </button>
+  </section>
+  <section hidden id="home">
     <div class="mast"><h1>Leo Hussain</h1><p>GIS developer, artist &amp; writer <br>based in London.</p></div>
     <div class="panels">
       <a href="#geospatial"><img alt="" src="media/river.webp"><svg><use href="#globe"/></svg><span class="number">01</span><div><h2>Geospatial</h2><svg><use href="#arrow"/></svg><span>Maps &amp; applications</span></div></a>

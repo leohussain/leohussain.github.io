@@ -5,17 +5,18 @@ const dialog = $('dialog');
 const content = $('#content');
 const homeTitle = document.title;
 const pageNames = {
-  home:homeTitle, geospatial:'Geospatial', 'art-poetry':'Art & Poetry',
+  intro:homeTitle, home:'Projects', geospatial:'Geospatial', 'art-poetry':'Art & Poetry',
   'simple-folk':'Simple Folk', 'the-fix':'The Fix'
 };
 
 function navigate() {
   const hash = location.hash.slice(1);
-  const page = Object.hasOwn(pageNames, hash) ? hash : 'home';
+  const page = Object.hasOwn(pageNames, hash) ? hash : 'intro';
   if (dialog.open) dialog.close();
   document.body.dataset.page = page;
-  document.title = page === 'home' ? homeTitle : pageNames[page] + ' — Leo Hussain';
+  document.title = page === 'intro' ? homeTitle : pageNames[page] + ' — Leo Hussain';
   for (const section of all('main > section')) section.hidden = section.id !== page;
+  starfield.setActive(page === 'intro');
   const heading = $('main > section:not([hidden]) h1');
   heading.tabIndex = -1;
   heading.focus({preventScroll:true});

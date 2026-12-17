@@ -236,3 +236,58 @@ h1[tabindex="-1"]:focus{outline:none}
 .locations details[open] summary:after{content:"−"}
 .locations p{font:normal clamp(17px,1.35vw,29px)/1.55 Georgia,serif;margin:0 0 25px;max-width:52ch}
 @media(max-width:700px){.territory{grid-template-columns:1fr;margin:0 0 50px;padding:25px 0}}
+
+/* Original landing page, in the studio palette. */
+body:not([data-page=intro]) .projects,
+body[data-page=intro] .back,
+body:not([data-page=intro]) #stars{display:none}
+#stars{position:fixed;inset:0;pointer-events:none;width:100%;height:100%;z-index:-1}
+#intro{position:relative;flex:1;display:grid;grid-template-columns:57% 43%;align-items:center;padding:5vh 0 5vh 4vw}
+.opening h1{font-size:min(6.67vw,13svh);line-height:.98;letter-spacing:-.075em;margin-left:-.045em}
+.opening h1 span{color:var(--accent)}
+.opening p{font-size:clamp(16px,1.28vw,28px);letter-spacing:-.025em;margin-top:2.1vw}
+.opening .cta{gap:28px;font-weight:700;font-size:clamp(15px,1.12vw,24px);margin-top:2vw;padding:1em 1.5em}
+.opening .cta svg{stroke:currentColor;fill:none;stroke-width:1.8;width:1.35em;transition:transform .35s ease}
+.opening .cta:hover{background:#272521}
+.opening .cta:hover svg{color:var(--accent);transform:translateX(5px)}
+.insignia{text-align:center;min-width:0;transform:translateX(-2vw)}
+.crest{width:100%;aspect-ratio:1200/630;background:#ed4c21;
+  -webkit-mask:url(images/crest.png) center / contain no-repeat;
+  mask:url(images/crest.png) center / contain no-repeat}
+.insignia span{font:normal clamp(11px,.85vw,20px) 'Courier New',monospace;letter-spacing:.13em}
+#motion{position:absolute;bottom:8px;right:0;display:grid;place-items:center;width:40px;height:40px;border:1px solid var(--line);border-radius:50%;background:var(--paper)}
+#motion svg{width:15px;stroke:currentColor;stroke-width:3}
+#motion:hover{color:var(--accent);border-color:currentColor}
+body[data-page=intro] footer{border-top:1px solid var(--line)}
+@media(max-width:980px){
+  #intro{padding-left:1vw}
+  .opening p{max-width:34ch}
+  .opening .cta{margin-top:24px}
+}
+@media(max-width:900px) and (orientation:portrait), (max-width:560px){
+  #intro{grid-template-columns:1fr;align-content:center;justify-items:center;gap:4svh;padding:30px 0 50px;text-align:center}
+  .insignia{grid-row:1;transform:none;width:min(76vw,39svh)}
+  .insignia span{font-size:10px}
+  .opening h1{font-size:clamp(32px,11.25vw,84px);margin:0}
+  .opening p{margin:22px auto 0;max-width:32ch}
+  .opening .cta{margin-top:22px}
+  #motion{bottom:8px;width:36px;height:36px}
+}
+@media(max-height:650px) and (orientation:portrait){
+  #intro{padding:15px 0 26px;gap:18px}
+  .insignia{width:52vw}
+  .opening p{margin-top:16px;font-size:15px}
+  .opening .cta{margin-top:16px;padding:.85em 1.25em}
+}
+/* Keep streaks visible at the edges while protecting the introduction. */
+#stars{mask-image:radial-gradient(ellipse 55% 42% at 45% 50%,#0005 22%,#000 100%)}
+@media(max-height:540px) and (min-width:561px) and (orientation:landscape){
+  body[data-page=intro] header,body[data-page=intro] footer{min-height:12svh}
+  body[data-page=intro] .brand svg{width:44px}
+  #intro{padding-block:14px}
+  .opening h1{font-size:min(6.4vw,12svh)}
+  .opening p{font-size:14px;margin-top:12px;max-width:none}
+  .opening .cta{font-size:14px;margin-top:12px;padding:10px 16px}
+  .insignia{width:min(100%,92svh);justify-self:center}
+  #motion{width:32px;height:32px;bottom:5px}
+}

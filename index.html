@@ -6,7 +6,9 @@
   <meta name="description" content="Leo Hussain, London GIS developer, artist and writer. Explore maps, poetry, the illustrated novel Simple Folk and The Fix coffee guide.">
   <title>Leo Hussain — GIS developer, artist &amp; writer</title>
   <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Ccircle cx='16' cy='16' r='15' fill='%23fc5326'/%3E%3C/svg%3E">
+  <link rel="stylesheet" href="vendor/leaflet.css">
   <link rel="stylesheet" href="studio.css">
+  <script defer src="vendor/leaflet.js"></script>
   <script defer src="boroughs.js"></script>
   <script defer src="collection.js"></script>
   <script defer src="starfield.js"></script>
@@ -46,23 +48,14 @@
     <div class="panels">
       <a href="#geospatial"><img alt="" src="media/river.webp"><svg><use href="#globe"/></svg><span class="number">01</span><div><h2>Geospatial</h2><svg><use href="#arrow"/></svg><span>Maps &amp; applications</span></div></a>
       <a href="#art-poetry"><img alt="" src="media/art-0338.webp"><svg><use href="#art"/></svg><span class="number">02</span><div><h2>Art &amp; Poetry</h2><svg><use href="#arrow"/></svg><span>Illustration &amp; verse</span></div></a>
-      <a href="#simple-folk"><img alt="" src="media/billy.webp"><svg><use href="#novel"/></svg><span class="number">03</span><div><h2>Simple Folk</h2><svg><use href="#arrow"/></svg><span>An illustrated novel</span></div></a>
+      <a href="#simple-folk"><img alt="" src="media/statesmen.webp"><svg><use href="#novel"/></svg><span class="number">03</span><div><h2>Simple Folk</h2><svg><use href="#arrow"/></svg><span>An illustrated novel</span></div></a>
       <a href="#the-fix"><img alt="" src="media/coffee.webp"><svg><use href="#cup"/></svg><span class="number">04</span><div><h2>The Fix</h2><svg><use href="#arrow"/></svg><span>London coffee guide</span></div></a>
     </div>
   </section>
   <section hidden id="geospatial">
     <div class="intro"><h1>Geospatial</h1><p>I build maps and tools for Esri’s ArcGIS platform. My work spans spatial analysis, interface design and custom widgets for Experience Builder.</p></div>
     <div class="filters" aria-label="Portfolio categories"><button aria-pressed="true">Maps</button><button aria-pressed="false">Widgets</button><button aria-pressed="false">Applications</button></div>
-    <div class="gallery maps">
-      <article><button class="zoom"><img src="media/School_Superzones.webp" alt="Tower Hamlets school catchments and fast food density"></button><small>01 / QGIS · Public health</small><h2>Within 400 metres</h2><p>How many fast food outlets can a pupil reach on a short walk? For Imperial’s STOP project I mapped schools, food outlets and green spaces in Tower Hamlets, drawing a 400 m radius around each school.</p></article>
-      <article><button class="zoom"><img src="media/SF_EQ.webp" alt="San Francisco Bay Area earthquake shaking potential"></button><small>02 / Risk visualisation</small><h2>Shaking potential</h2><p>Strong colours pick out the parts of the San Francisco Bay Area most vulnerable to earthquake shaking. I designed this map as an exercise in communicating risk to insurers.</p></article>
-      <article><button class="zoom"><img src="media/Disso.webp" alt="Future arable land suitability across East Anglia"></button><small>03 / Climate · Research</small><h2>East Anglia in 2040</h2><p>My dissertation brought together climate projections, land cover and river pollution data. The yellow areas show where crops might expand while keeping their distance from river networks.</p></article>
-    </div>
-    <div class="feature" hidden>
-      <div class="sample"><img alt="Example of the selected map layer" src="media/School_Superzones.webp"><div><label>Visible layer<select id="layer"><option value="School_Superzones">School catchments</option><option value="SF_EQ">Earthquake risk</option><option value="Disso">Land suitability</option></select></label><label>Opacity<input type="range" min="0" max="100" value="100"></label></div></div>
-      <article><small>Experience Builder / Interaction demo</small><h2>Layer switcher</h2><p>When a map has dozens of layers, a short list of relevant views can save a lot of searching. Try switching the artwork and fading it with the slider. This lightweight demo uses static exports from my portfolio.</p><h3>Map Layers+</h3><p>For thematic mapping, I’ve worked on tools that let people choose a field and change the way a layer is styled within the app.</p></article>
-    </div>
-    <div class="feature" hidden><img src="media/river.webp" alt=""><article><small>Esri / Web mapping</small><h2>ArcGIS Online</h2><p>I design web maps and applications around the questions people ask of their data. That might mean finding an address, exploring a hazard layer, or comparing several locations at once.</p><h3>From map to street</h3><p>One of my favourite interactions starts with a pin. Pick a point, then explore the same location in Google Earth or Street View. Try it here with London coordinates.</p><form id="locate"><label>Latitude<input required type="number" min="-90" max="90" step="any" value="51.5074"></label><label>Longitude<input required type="number" min="-180" max="180" step="any" value="-0.1278"></label><button class="cta">Open Street View ↗</button></form></article></div>
+    <p class="pending" role="status">Maps under construction</p>
   </section>
   <section hidden id="art-poetry">
     <div class="intro"><h1>Art &amp; Poetry</h1><p>Sometimes I find the words first. Sometimes it takes a drawing to work out what I was trying to say.</p></div>
@@ -119,9 +112,10 @@
     </div></div>
   </section>
   <section hidden id="the-fix">
-    <div class="guide"><aside><h1><img src="media/fix.webp" alt="The Fix"></h1><small>London &nbsp; / &nbsp; Since winter 2024</small><p>Good coffee and good service. When I find both, the shop earns a spot on my Instagram highlight.</p><a class="cta" id="highlight" href="https://www.instagram.com/stories/highlights/18339768211268910/" target="_blank" rel="noopener">Watch The Fix on Instagram ↗</a>
-    <hr><label>Explore by borough<select id="district"><option value="">All of London</option></select></label><div id="categories" class="filters"></div><div id="results" aria-live="polite"></div></aside>
-    <div class="map"><svg viewBox="0 0 860 660" id="london" aria-label="Interactive map of London boroughs"></svg><div class="tools"><button aria-label="Zoom in">+</button><button aria-label="Zoom out">−</button><button aria-label="Reset London map">⤢</button></div><a class="credit" href="https://github.com/microsoft/fabric-samples/blob/main/docs-samples/real-time-intelligence/london-boroughs.geojson">Borough boundaries © Microsoft</a></div></div>
+    <div class="guide"><aside><h1><img src="media/fix.webp" alt="The Fix"></h1><small>London coffee guide</small><p>Good coffee and good service. When I find both, the shop earns a spot on my Instagram highlight.</p><a class="cta" id="highlight" href="https://www.instagram.com/stories/highlights/18339768211268910/" target="_blank" rel="noopener">Watch The Fix on Instagram ↗</a>
+    <hr><div class="building"><h2>Under construction</h2><p>These pins are placeholders. For my café recommendations, see The Fix on Instagram.</p></div>
+    <label for="district">Explore London</label><select id="district"><option value="">All sample pins</option></select></aside>
+    <div class="map"><div id="london" role="region" aria-label="Interactive London map with sample pins"></div><button id="reset-map">Show all pins</button><span id="tile-status" role="status" hidden>Street map unavailable. Showing boroughs.</span></div></div>
   </section>
 </main>
 <footer><span>© Leo Hussain <span id="year"></span></span><div><a href="https://www.instagram.com/leo.hszn/">Instagram ↗</a><a href="https://www.linkedin.com/in/leohussain/">LinkedIn ↗</a><a href="https://github.com/leohussain/">GitHub ↗</a></div></footer>

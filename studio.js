@@ -77,28 +77,13 @@ for (const button of all('.zoom')) {
       pager.lastElementChild.onclick=()=>change(1);
       change(0);
     }
-    if (button.closest('.maps')) {
-      const original = document.createElement('a');
-      original.href='https://www.leohussain.com/images/'+img.getAttribute('src').split('/').pop().replace('.webp','.png');
-      original.textContent='Full resolution ↗';
-      original.target='_blank';
-      original.rel='noopener';
-      $('#dialog-title').append(' · ',original);
-    }
   };
 }
 const tabs=all('#geospatial .filters button');
 tabs.forEach((button,i)=>button.onclick=()=>{
   tabs.forEach(tab=>tab.setAttribute('aria-pressed',tab===button));
-  all('#geospatial .gallery,#geospatial .feature').forEach((view,index)=>view.hidden=index!==i);
+  $('#geospatial .pending').textContent=button.textContent+' under construction';
 });
-$('#layer').onchange = e => $('.sample img').src='media/'+e.target.value+'.webp';
-$('.sample input').oninput = e => $('.sample img').style.opacity=e.target.value/100;
-$('#locate').onsubmit = e => {
-  e.preventDefault();
-  const point = all('#locate input').map(i=>i.valueAsNumber).join(',');
-  window.open('https://www.google.com/maps/@?api=1&map_action=pano&viewpoint='+encodeURIComponent(point),'_blank','noopener');
-};
 if (ebook) {
   const link=document.createElement('a');
   link.href=ebook;
@@ -120,123 +105,70 @@ cast.forEach(person=>{
   $('#portraits').append(button);
 });
 
-// Local vector map. The borough selector provides the keyboard equivalent of the SVG.
-const map=$('#london'), district=$('#district'), results=$('#results');
-const NS='http://www.w3.org/2000/svg';
-function svg(tag,attrs) {
-  const node=document.createElementNS(NS,tag);
-  for (const [key,value] of Object.entries(attrs)) node.setAttribute(key,value);
-  map.append(node);
-  return node;
-}
-let box=[0,0,860,660], category='', dragged=false, start;
-function setView(x,y,w,h) {
-  const clamp=(n,lo,hi)=>Math.min(Math.max(n,lo),hi);
-  box=[clamp(x,-w/3,860-w*2/3),clamp(y,-h/3,660-h*2/3),w,h];
-  map.setAttribute('viewBox',box.join(' '));
-}
-function zoom(factor) {
-  const [x,y,w,h]=box;
-  const width=Math.max(32,Math.min(w*factor,860));
-  const height=width*660/860;
-  setView(x+(w-width)/2,y+(h-height)/2,width,height);
-}
-function point(e) {
-  return new DOMPoint(e.clientX,e.clientY).matrixTransform(start.matrix);
-}
-map.onpointerdown=e=>{
-  dragged=false;
-  start={box, matrix:map.getScreenCTM().inverse()};
-  start.p=point(e);
-  e.target.setPointerCapture(e.pointerId);
-};
-map.onpointermove=e=>{
-  if (!start) return;
-  const p=point(e), dx=p.x-start.p.x, dy=p.y-start.p.y;
-  if (Math.hypot(dx,dy)>start.box[2]*.008) dragged=true;
-  if (dragged) setView(start.box[0]-dx,start.box[1]-dy,start.box[2],start.box[3]);
-};
-map.onpointerup=map.onpointercancel=()=>start=null;
-const controls=all('.tools button');
-controls[0].onclick=()=>zoom(.65);
-controls[1].onclick=()=>zoom(1/.65);
-controls[2].onclick=()=>{district.value='';category='';selectDistrict()};
-const areas=boroughs.map(([name,x,y,d])=>{
-  district.add(new Option(name,name));
-  const path=svg('path',{d});
-  path.onclick=()=>{if(!dragged){district.value=name;selectDistrict()}};
-  return {name,x,y,path};
-});
-for(const {name,x,y} of areas) {
-  const label=svg('text',{x,y});
-  const short={'Hammersmith and Fulham':'H&F','Kensington and Chelsea':'K&C','City of London':'City'};
-  const lines=(short[name]||name).replace(' and ',' & ').split(/ (?=[A-Z])/);
-  lines.forEach((line,i)=>{
-    const node=document.createElementNS(NS,'tspan');
-    node.setAttribute('x',x);
-    node.setAttribute('dy',i?11:(1-lines.length)*5+3);
-    node.textContent=line;
-    label.append(node);
+// Sample neighbourhoods only. No venues or recommendations are implied.
+const samples=[
+  ['Notting Hill',51.511,-.199],['Camden Town',51.539,-.142],
+  ['Soho',51.515,-.139],['Covent Garden',51.511,-.121],
+  ['Shoreditch',51.526,-.078],['London Bridge',51.505,-.087],
+  ['South Kensington',51.495,-.174],['Bermondsey',51.498,-.067]
+];
+let london;
+function initLondon(){
+  if(location.hash!=='#the-fix')return;
+  if(london){london.invalidateSize();return}
+  const district=$('#district');
+  london=L.map('london',{fadeAnimation:false,minZoom:9,maxZoom:19,maxBounds:[[51.23,-.57],[51.78,.34]],zoomSnap:.25});
+  const markers=L.featureGroup().addTo(london);
+  const icon=L.divIcon({className:'coffee-pin',iconSize:[36,36],iconAnchor:[18,41],popupAnchor:[0,-42],
+    html:'<svg viewBox="0 0 32 32" aria-hidden="true"><use href="#cup"/></svg>'});
+  const pins=samples.map(([name,lat,lon],i)=>{
+    district.add(new Option(name,String(i)));
+    const marker=L.marker([lat,lon],{icon,title:name+' · Sample pin',riseOnHover:true})
+      .bindPopup('<strong>'+name+'</strong><br>Placeholder pin · London<br><a href="'+$('#highlight').href+'" target="_blank" rel="noopener">See the Instagram highlight ↗</a>')
+      .addTo(markers);
+    marker.on('popupopen',()=>district.value=String(i));
+    marker.on('popupclose',()=>{if(district.value===String(i))district.value=''});
+    return marker;
   });
-}
-function selectDistrict(){
-  for(const {name,x,y,path} of areas) {
-    const active=name===district.value;
-    path.classList.toggle('selected',active);
-    if(active) setView(x-155,y-119,310,238);
+  function reset(){
+    london.closePopup();
+    district.value='';
+    london.fitBounds(markers.getBounds(),{paddingTopLeft:[42,85],paddingBottomRight:[42,50],maxZoom:13,animate:false});
   }
-  if(!district.value)setView(0,0,860,660);
-  renderPlaces();
+  reset();
+  $('#reset-map').onclick=reset;
+  district.onchange=()=>{
+    if(!district.value)return reset();
+    const pin=pins[Number(district.value)];
+    london.setView(pin.getLatLng(),Math.min(15,london.getMaxZoom()),{animate:false});
+    pin.openPopup();
+  };
+  new ResizeObserver(()=>{if(!$('#the-fix').hidden)london.invalidateSize()}).observe($('#london'));
+  const tiles=L.tileLayer('https://tile.openstreetmap.org/{z}/{x}/{y}.png',{
+    attribution:'&copy; <a href="https://www.openstreetmap.org/copyright">OpenStreetMap contributors</a>',maxZoom:19
+  });
+  // Keep the locally bundled vector geography usable offline.
+  let loaded=false;
+  const status=document.querySelector("#tile-status");
+  const delay=setTimeout(()=>{status.textContent="Loading London streets…";status.hidden=false},1200);
+  tiles.once("tileload",()=>{loaded=true;clearTimeout(delay);status.hidden=true});
+  tiles.once('load',()=>{
+    if(loaded)return;
+    queueMicrotask(()=>london.removeLayer(tiles));
+    clearTimeout(delay);status.textContent="Street map unavailable. Showing boroughs.";status.hidden=false;
+    const coord=(x,y)=>[51.70-y/1605,x/1000-.52];
+    for(const [name,x,y,path] of boroughs){
+      const ring=path.slice(1,-1).split(' ').map(p=>coord(...p.split(',')));
+      L.polygon(ring,{weight:1,color:'#a99983',fillColor:'#f9f4e9',fillOpacity:1,interactive:false}).addTo(london);
+      L.marker(coord(x,y),{icon:L.divIcon({className:'area-name',html:name,iconSize:[100,18]}),interactive:false,keyboard:false,zIndexOffset:-2000}).addTo(london);
+    }
+    london.attributionControl.addAttribution('<a href="https://github.com/microsoft/fabric-samples/blob/main/docs-samples/real-time-intelligence/london-boroughs.geojson">Boroughs © Microsoft</a>');
+    london.setMaxZoom(15);
+  });
+  tiles.addTo(london);
 }
-district.onchange=selectDistrict;
-function openPlace(place) {
-  show('<article><small></small><h2 id="dialog-title"></h2><p></p></article>');
-  const article=$('#content article');
-  $('#dialog-title').textContent=place.name;
-  $('#content small').textContent=place.category+' / '+place.borough;
-  $('#content p').textContent=place.note||'';
-  if(place.storyImage) {
-    const img=new Image();
-    img.alt=place.name+' — The Fix story';
-    img.src=place.storyImage;
-    article.append(img);
-  }
-  const link=$('#highlight').cloneNode();
-  link.removeAttribute('id');
-  link.removeAttribute('class');
-  if(place.storyURL){
-    link.href=place.storyURL;
-    link.textContent='View the story ↗';
-  }
-  const directions=document.createElement('a');
-  directions.href='https://www.google.com/maps/search/?api=1&query='+place.lat+','+place.lon;
-  directions.textContent='Open in Maps ↗';
-  article.append(link,directions);
-}
-function renderPlaces(){
-  all('#london circle').forEach(node=>node.remove());
-  results.replaceChildren();
-  all('#categories button').forEach(b=>b.setAttribute('aria-pressed',b.value===category));
-  const visible=places.filter(p=>(!district.value||p.borough===district.value)&&(!category||p.category===category));
-  if (!visible.length) results.textContent=places.length?'No matches here yet.':'I’m mapping the archive, one café at a time. For now, the full collection is on Instagram.';
-  for(const place of visible) {
-    const pin=svg('circle',{cx:(place.lon+.52)*1000,cy:(51.7-place.lat)*1605,r:district.value?4:7});
-    pin.onclick=()=>{if(!dragged)openPlace(place)};
-    const b=document.createElement('button');
-    b.textContent=place.name+' · '+place.borough+' ↗';
-    b.onclick=()=>openPlace(place);
-    results.append(b);
-  }
-}
-const categories=new Set(places.map(p=>p.category));
-if(categories.size>1) for(const key of ['',...categories]) {
-  const b=document.createElement('button');
-  b.value=key;
-  b.textContent=key||'All';
-  b.onclick=()=>{category=key;renderPlaces()};
-  $('#categories').append(b);
-}
-renderPlaces();
+window.addEventListener('hashchange',initLondon);
+initLondon();
 
 dialog.addEventListener('keydown',e=>{
   if (e.key==='ArrowLeft') content.querySelector('.browse button:first-child')?.click();

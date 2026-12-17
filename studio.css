@@ -114,20 +114,31 @@ aside .cta{background:#fff4e2;color:#201308}
 aside .cta:hover{background:#ffbc89}
 aside hr{border:0;border-bottom:1px solid #fff4;margin:30px 0}
 aside select{background:#271c15}
-aside .filters:empty{display:none}
-#results{margin-top:16px;font-size:15px}
-#results button{display:block;border-bottom:1px solid #fff3;width:100%;padding:10px 0;text-align:left}
-.map{position:relative;display:grid;place-items:center;background-color:#eae5d9;background-image:radial-gradient(#56433226 .8px,transparent .8px);background-size:10px 10px;overflow:hidden}
-#london{width:100%;height:100%;position:absolute;touch-action:none;cursor:grab}
-#london:active{cursor:grabbing}
-#london path{fill:#fcf9f0;stroke:#9e8e78;stroke-width:1;cursor:pointer;transition:fill .2s}
-#london .selected,#london path:hover{fill:#f7b68c}
-#london text{fill:#301b12;font-size:10px;text-anchor:middle;pointer-events:none;letter-spacing:-.02em}
-#london circle{fill:#b3360e;stroke:white;stroke-width:1.5;cursor:pointer}
-.tools{position:absolute;right:12px;top:12px;display:grid;background:var(--paper);box-shadow:0 2px 8px #0002}
-.tools button{width:42px;height:42px;font-size:22px}
-.tools button:hover{background:#ded8ce}
-.credit{position:absolute;bottom:0;right:0;background:var(--paper);padding:5px;font-size:11px}
+.panels a[href="#simple-folk"] img{object-position:1% 58%;transform-origin:20% 59%}
+@media(max-width:980px){.panels a[href="#simple-folk"] img{height:140%;top:-27%;object-position:left center}}
+.pending{display:flex;align-items:center;justify-content:center;gap:12px;min-height:32svh;font-size:clamp(18px,2vw,36px);letter-spacing:-.045em}
+.pending:before,.building h2:before{content:"";display:inline-block;background:var(--accent);width:10px;height:10px;border-radius:50%}
+.building h2{font-size:22px;letter-spacing:-.035em}
+.building h2:before{margin:0 10px 2px 0}
+.building p{font-size:15px;color:#e8dacc;margin:12px 0 24px}
+aside label{display:block;font-size:14px}
+#district{width:100%;color:inherit;padding:12px;border:1px solid #fff6;border-radius:5px;margin-top:6px}
+.map{position:relative;isolation:isolate;min-height:460px}
+#london{position:absolute;inset:0;background:#ede7dc;font-family:DM,Arial,sans-serif}
+#london .leaflet-tile-pane{filter:saturate(.55)}
+#london .coffee-pin{display:grid;place-items:center;background:#301e15;border:2px solid #fff;border-radius:50%;box-shadow:0 3px 10px #0004}
+#london .coffee-pin svg{width:21px;stroke:white;stroke-width:2;fill:none}
+#london .coffee-pin:hover,#london .coffee-pin:focus{background:#c3390d}
+#london .area-name{text-align:center;color:#685749;font-size:11px}
+#london .leaflet-popup-content{line-height:1.65;font-size:14px;margin:18px 27px 18px 18px}
+#london strong{font-size:19px;letter-spacing:-.04em}
+#london .leaflet-popup-content a{color:#a83c18}
+#reset-map,#tile-status{position:absolute;z-index:1001;right:12px;top:12px;background:white;padding:10px 15px;font-size:14px;border-radius:5px;box-shadow:0 1px 6px #0003}
+#reset-map:hover{background:#271c15;color:white}
+#tile-status{top:auto;bottom:32px;font-size:12px;left:12px;text-align:center}
+aside .cta:hover{color:#201308}
+#london .coffee-pin:after{content:"";position:absolute;top:100%;border:6px solid transparent;border-top-color:#fff}
+#london .coffee-pin:focus-visible{outline:3px solid #f95228;outline-offset:3px}
 body:has(dialog[open]){overflow:hidden}
 dialog{background:var(--paper);color:inherit;padding:0;border:none;width:min(92vw,630px);max-height:92svh}
 dialog::backdrop{background:#100e0bd9}

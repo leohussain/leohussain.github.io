@@ -242,3 +242,28 @@ dialog.addEventListener('keydown',e=>{
   if (e.key==='ArrowLeft') content.querySelector('.browse button:first-child')?.click();
   if (e.key==='ArrowRight') content.querySelector('.browse button:last-child')?.click();
 });
+
+const works=all('.folio button');
+works.forEach((work,index)=>work.onclick=()=>{
+  show('<div id="spread-view"></div><h2 id="dialog-title" dir="auto" aria-live="polite"></h2><div class="browse"><button aria-label="Previous artwork">←</button><span></span><button aria-label="Next artwork">→</button></div>', 'exhibit');
+  function turn(step){
+    index=(index+step+works.length)%works.length;
+    const active=works[index];
+    $('#spread-view').replaceChildren(active.querySelector('.spread').cloneNode(true));
+    $('#dialog-title').textContent=active.querySelector('b').textContent;
+    $('.exhibit .browse span').textContent=(index+1)+' / '+works.length;
+  }
+  $('.exhibit .browse button:first-child').onclick=()=>turn(-1);
+  $('.exhibit .browse button:last-child').onclick=()=>turn(1);
+  const view=$('#spread-view');
+  let start;
+  view.ontouchstart=e=>start=e.touches.length===1?e.touches[0]:null;
+  view.ontouchend=e=>{
+    if(!start || window.visualViewport?.scale>1)return;
+    const end=e.changedTouches[0], dx=end.clientX-start.clientX;
+    if(Math.abs(dx)>Math.max(45,Math.abs(end.clientY-start.clientY)))turn(dx<0?1:-1);
+    start=null;
+  };
+  index=works.indexOf(work);
+  turn(0);
+});

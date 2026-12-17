@@ -1,90 +1,88 @@
-<!DOCTYPE html>
-<html>
+<!doctype html>
+<html lang="en-GB">
 <head>
   <meta charset="utf-8">
-  <title>Leo Hussain | GIS &amp; Creative</title>
-  <meta content="Welcome" name="description">
-  <meta content="Leo Hussain | GIS Specialist" property="og:title">
-  <meta content="Welcome" property="og:description">
-  <meta content="images/leohopengraph.jpg" property="og:image">
-  <meta content="summary" name="twitter:card">
-  <meta content="width=device-width, initial-scale=1" name="viewport">
-  <link href="css/normalize.css" rel="stylesheet" type="text/css">
-  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/normalize/5.0.0/normalize.min.css">
-  <link href="css/base.css" rel="stylesheet" type="text/css">
-  <link href="css/custom.base.css" rel="stylesheet" type="text/css">
-    <script>document.documentElement.className="js";var supportsCssVars=function(){var e,t=document.createElement("style");return t.innerHTML="root: { --tmp-var: bold; }",document.head.appendChild(t),e=!!(window.CSS&&window.CSS.supports&&window.CSS.supports("font-weight","var(--tmp-var)")),t.parentNode.removeChild(t),e};supportsCssVars()||alert("Please view this demo in a modern browser that supports CSS Variables.");</script>
-  <script src="https://ajax.googleapis.com/ajax/libs/webfont/1.4.7/webfont.js" type="text/javascript"></script>
-  <script type="text/javascript">WebFont.load({  google: {    families: ["Asul:regular,700","Rubik:300,regular,500,700"]  }});</script>
-  <!-- [if lt IE 9]><script src="https://cdnjs.cloudflare.com/ajax/libs/html5shiv/3.7.3/html5shiv.min.js" type="text/javascript"></script><![endif] -->
-  <script type="text/javascript">!function(o,c){var n=c.documentElement,t=" w-mod-";n.className+=t+"js",("ontouchstart"in o||o.DocumentTouch&&c instanceof DocumentTouch)&&(n.className+=t+"touch")}(window,document);</script>
-  <script src="js/email-decode.min.js" type="text/javascript"></script>
-  <link href="images/favicon.png" rel="shortcut icon" type="image/x-icon">
-  <link href="images/apple-touch-icon.png" rel="apple-touch-icon">
-  <style>
-.bg-video, .w-nav-overlay, .w-tab-content, body {
-    overflow-x: hidden;
-}
-.grid-block {
-    overflow-x: hidden;
-}
-</style>
-
+  <meta name="viewport" content="width=device-width,initial-scale=1">
+  <meta name="description" content="Leo Hussain, London GIS developer, artist and writer. Explore maps, poetry, the illustrated novel Simple Folk and The Fix coffee guide.">
+  <title>Leo Hussain — GIS developer, artist &amp; writer</title>
+  <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Ccircle cx='16' cy='16' r='15' fill='%23fc5326'/%3E%3C/svg%3E">
+  <link rel="stylesheet" href="studio.css">
+  <script defer src="boroughs.js"></script>
+  <script defer src="collection.js"></script>
+  <script defer src="studio.js"></script>
 </head>
-<body data-ix="show" style="background-color: #000; background-image: radial-gradient(circle at top right, rgba(121, 68, 154, 0.13), transparent), radial-gradient(circle, rgba(41, 196, 255, 0.13), transparent);">
-    <div class="crest"></div>
-    <canvas></canvas>
-  <div data-ix="loader" class="loader">
-    <div class="div-block"></div>
-  </div>
-  <div data-collapse="none" data-animation="over-left" data-duration="400" data-ix="menu-animation" class="test-nav w-nav">
-    <div class="container w-container">
-      <div class="button-menu w-nav-button">
-        <div class="w-icon-nav-menu"></div>
-      </div>
-      <nav role="navigation" class="nav-menu w-clearfix w-nav-menu">
-        <a href="index.html" class="brand-test w-nav-brand">
-          <div class="text-block">LEO HUSSAIN</div>
-        </a><a data-ix="showblock" href="#" class="test-nav-link w-nav-link">Contact</a><a href="about.html" class="test-nav-link w-nav-link">About</a><a href="project.html" class="test-nav-link w-nav-link">+Projects</a><a href="list.html" class="test-nav-link w-nav-link">+List</a></nav>
+<body>
+<svg class="defs" xmlns="http://www.w3.org/2000/svg" aria-hidden="true">
+  <symbol id="arrow" viewBox="0 0 24 24"><path d="M5 19 19 5M5 5h14v14"/></symbol>
+  <symbol id="globe" viewBox="0 0 32 32"><circle cx="16" cy="16" r="14"/><ellipse cx="16" cy="16" rx="6.6" ry="14"/><path d="M2 16h28M5 7.5q11 5 22 0M5 24.5q11-5 22 0"/></symbol>
+  <symbol id="art" viewBox="0 0 32 32"><path d="m3 29 5-17 10-4 6 6-4 10zM3 29l10-10M16 6l4-4 10 10-4 4z"/><circle cx="15" cy="17" r="2.7"/></symbol>
+  <symbol id="novel" viewBox="0 0 32 32"><path d="M16 8Q10 4 2 5v20q8-1 14 3 6-4 14-3V5Q22 4 16 8v20"/></symbol>
+  <symbol id="cup" viewBox="0 0 32 32"><path d="M3 12h20v4a10 10 0 0 1-20 0zM23 13h3a4 4 0 0 1 0 8h-4M2 29h24M8 8c3-2-2-3 1-6M14 8c3-2-2-3 1-6M20 8c3-2-2-3 1-6"/></symbol>
+</svg>
+<header>
+  <a href="#home" class="brand" aria-label="Leo Hussain home"><svg viewBox="0 0 65 32" aria-hidden="true"><path fill="currentColor" d="M7 1h8L10 24h12l-1.5 7H.5zM29 1h8l-2.5 11h11L48 1h8l-6.5 30h-8L44 19H33l-2.5 12h-8z"/><circle fill="#fb5026" cx="59" cy="27" r="4.5"/></svg></a>
+  <span class="clock"><i></i> London, UK &nbsp; <time></time></span>
+  <nav><a class="back" href="#home">← Index</a><button data-open="about">About</button><button data-open="contact">Contact <svg><use href="#arrow"/></svg></button></nav>
+</header>
+<main>
+  <section id="home">
+    <div class="mast"><h1>Leo Hussain</h1><p>GIS developer, artist &amp; writer <br>based in London.</p></div>
+    <div class="panels">
+      <a href="#geospatial"><img alt="" src="media/river.webp"><svg><use href="#globe"/></svg><span class="number">01</span><div><h2>Geospatial</h2><svg><use href="#arrow"/></svg><span>Maps &amp; applications</span></div></a>
+      <a href="#art-poetry"><img alt="" src="media/smile.webp"><svg><use href="#art"/></svg><span class="number">02</span><div><h2>Art &amp; Poetry</h2><svg><use href="#arrow"/></svg><span>Illustration &amp; verse</span></div></a>
+      <a href="#simple-folk"><img alt="" src="media/billy.webp"><svg><use href="#novel"/></svg><span class="number">03</span><div><h2>Simple Folk</h2><svg><use href="#arrow"/></svg><span>An illustrated novel</span></div></a>
+      <a href="#the-fix"><img alt="" src="media/coffee.webp"><svg><use href="#cup"/></svg><span class="number">04</span><div><h2>The Fix</h2><svg><use href="#arrow"/></svg><span>London coffee guide</span></div></a>
     </div>
-  </div>
-  <div class="contact-block">
-    <div class="form-wrapper">
-      <div class="form-block w-form">
-          <div data-ix="close-interaction" class="close-icon"></div>
-          
-          <div class="title-contact">Is it me you're looking for?</div><br><a class="eml-protected" href="#">f19d949e9984828290989fc8c5b19e84859d9e9e9adf929e9c</a><br><a style="text-align: center;" target="_blank" href="documents/Resume.pdf" class="submit-button secondary">Download my CV</a>
+  </section>
+  <section hidden id="geospatial">
+    <div class="intro"><h1>Geospatial</h1><p>I build maps and tools for Esri’s ArcGIS platform. My work spans spatial analysis, interface design and custom widgets for Experience Builder.</p></div>
+    <div class="filters" aria-label="Portfolio categories"><button aria-pressed="true">Maps</button><button aria-pressed="false">Widgets</button><button aria-pressed="false">Applications</button></div>
+    <div class="gallery maps">
+      <article><button class="zoom"><img src="media/School_Superzones.webp" alt="Tower Hamlets school catchments and fast food density"></button><small>01 / QGIS · Public health</small><h2>Within 400 metres</h2><p>How many fast food outlets can a pupil reach on a short walk? For Imperial’s STOP project I mapped schools, food outlets and green spaces in Tower Hamlets, drawing a 400 m radius around each school.</p></article>
+      <article><button class="zoom"><img src="media/SF_EQ.webp" alt="San Francisco Bay Area earthquake shaking potential"></button><small>02 / Risk visualisation</small><h2>Shaking potential</h2><p>Strong colours pick out the parts of the San Francisco Bay Area most vulnerable to earthquake shaking. I designed this map as an exercise in communicating risk to insurers.</p></article>
+      <article><button class="zoom"><img src="media/Disso.webp" alt="Future arable land suitability across East Anglia"></button><small>03 / Climate · Research</small><h2>East Anglia in 2040</h2><p>My dissertation brought together climate projections, land cover and river pollution data. The yellow areas show where crops might expand while keeping their distance from river networks.</p></article>
+    </div>
+    <div class="feature" hidden>
+      <div class="sample"><img alt="Example of the selected map layer" src="media/School_Superzones.webp"><div><label>Visible layer<select id="layer"><option value="School_Superzones">School catchments</option><option value="SF_EQ">Earthquake risk</option><option value="Disso">Land suitability</option></select></label><label>Opacity<input type="range" min="0" max="100" value="100"></label></div></div>
+      <article><small>Experience Builder / Interaction demo</small><h2>Layer switcher</h2><p>When a map has dozens of layers, a short list of relevant views can save a lot of searching. Try switching the artwork and fading it with the slider. This lightweight demo uses static exports from my portfolio.</p><h3>Map Layers+</h3><p>For thematic mapping, I’ve worked on tools that let people choose a field and change the way a layer is styled within the app.</p></article>
+    </div>
+    <div class="feature" hidden><img src="media/river.webp" alt=""><article><small>Esri / Web mapping</small><h2>ArcGIS Online</h2><p>I design web maps and applications around the questions people ask of their data. That might mean finding an address, exploring a hazard layer, or comparing several locations at once.</p><h3>From map to street</h3><p>One of my favourite interactions starts with a pin. Pick a point, then explore the same location in Google Earth or Street View. Try it here with London coordinates.</p><form id="locate"><label>Latitude<input required type="number" min="-90" max="90" step="any" value="51.5074"></label><label>Longitude<input required type="number" min="-180" max="180" step="any" value="-0.1278"></label><button class="cta">Open Street View ↗</button></form></article></div>
+  </section>
+  <section hidden id="art-poetry">
+    <div class="intro"><h1>Art &amp; Poetry</h1><p>Sometimes I find the words first. Sometimes it takes a drawing to work out what I was trying to say.</p></div>
+    <div class="gallery works">
+      <article><button class="zoom"><img src="media/smile.webp" alt="A brush paints a red smile over a reflection"></button><small>01 / Digital illustration</small><h2>Painted Smile</h2></article>
+      <article><button class="zoom"><img src="media/lighthouse.webp" alt="A swimmer reaching for a distant lighthouse as a hand pulls him back"></button><small>02 / Paradox</small><h2>Lighthouse</h2></article>
+      <article><button class="zoom"><img src="media/espresso.webp" alt="A brain balanced on a tiny espresso cup"></button><small>03 / Digital illustration</small><h2>Espresso</h2></article>
+    </div>
+    <div class="book feature"><img src="media/book.webp" alt="Read Beside My Grave book cover"><article><small>Poetry collection / Leo Hussain</small><h2>Read Beside<br>My Grave</h2><p>From <em>Lost</em> to <em>Paradox</em>, a collection of poems about the things I found easier to put on a page than to say out loud.</p><p id="edition">Free ebook coming soon.</p></article></div>
+  </section>
+  <section hidden id="simple-folk">
+    <div class="scene"><img class="train" src="media/canyon.webp" alt="A steam engine crosses Kagel Canyon at sunset"><div><h1><img src="media/title.webp" alt="Simple Folk"></h1><p>An illustrated novel by Leo Hussain</p><button class="cta" id="enter">Enter the story &nbsp; ↓</button></div></div>
+    <div class="story" tabindex="-1"><small>California &nbsp; / &nbsp; The turn of the century</small><h2>They got away with it.<br><em>That was the problem.</em></h2><p>George Brockwood walks out of prison. Somewhere above Pasadena, a freight train is making its way through Kagel Canyon. The Statesmen know where to stop it. They know which door to open.</p><p>What they haven’t agreed on is who gets to walk away.</p></div>
+    <div class="territory">
+      <div><small>Field notes &nbsp; / &nbsp; Places</small><h2>Along the line</h2></div>
+      <div class="locations">
+        <details name="land" open><summary>Pasadena <span>California</span></summary><p>There are two ways to read a railway timetable. One tells you how long you have to catch a train. The other tells you how long you have to rob it.</p></details>
+        <details name="land"><summary>Kagel Canyon <span>California</span></summary><p>From the tracks you see a strip of sky and two walls of rock. From the ridge, a man with a rifle can count the carriages long before the engineer sees the bend.</p></details>
+        <details name="land"><summary>Smackover <span>Arkansas</span></summary><p>Put a finger on Smackover and follow the line west until it reaches the Pacific. Somewhere along that stretch of country, a man named Joe picked up the name of the state he left behind.</p></details>
       </div>
     </div>
-  </div>
-  <div class="div-block-test">
-    <h1 data-ix="footer-animation" class="h1-testing">The creative adult is the child who survived.<span class="long-line">—</span></h1>
-    <h2 data-ix="footer-animation" class="h2">Hi, I&#x27;m Leo, GIS Specialist & creative based in 51.5074° N, 0.1278° W</h2>
-  </div><a href="project.html" data-ix="footer-animation" class="explore-more w-clearfix w-button">— <span class="text-span">Explore Projects </span></a>
-  <div class="footer w-hidden-medium w-hidden-small w-hidden-tiny w-clearfix">
-    <a href="https://www.linkedin.com/in/leohussain/" target="_blank" class="test-social-block project-icon w-inline-block">
-      <div class="icon-social">Linkedin</div>
-    </a>
-    <a href="https://github.com/leohussain/" target="_blank" class="test-social-block project-icon w-inline-block">
-        <div class="icon-social">Github</div>
-      </a>
-  </div>
-  <script src="js/index.js"></script>
-  <script src="https://ajax.googleapis.com/ajax/libs/jquery/2.2.0/jquery.min.js" type="text/javascript"></script>
-  <script src="js/base.js" type="text/javascript"></script>
-  <!-- [if lte IE 9]><script src="https://cdnjs.cloudflare.com/ajax/libs/placeholders/3.0.2/placeholders.min.js"></script><![endif] -->
-  <script type="text/javascript"> 
-var allElements = document.getElementsByClassName("eml-protected");
-for (var i = 0; i < allElements.length; i++) {
-    updateAnchor(allElements[i])
-}
-
-function updateAnchor(el) {
-    var encoded = el.innerHTML;
-    var decoded = decodeEmail(encoded);
-    el.textContent = decoded;
-    el.href = 'mailto:' + decoded;
-}
-</script>
+    <div class="cast"><small>The Statesmen &amp; their rivals &nbsp; / &nbsp; Character files</small><div id="portraits"></div></div>
+    <figure><img src="media/table.webp" alt="Texas Billy sits at a table in the half-light"><blockquote>“And when I see George again, it won’t be on equal ground. It’ll be across a table. Or across a grave. Either way, I won’t be the one kneeling…”<cite>Texas Billy &nbsp; / &nbsp; Chapter 24, The Gap</cite></blockquote></figure>
+    <div class="volumes"><small>Season one &nbsp; / &nbsp; The covers</small><div class="gallery">
+      <button class="zoom"><img alt="Volume I — Freight Night" src="media/freight.webp"></button>
+      <button class="zoom"><img alt="Volume II — Painting Red" src="media/red.webp"></button>
+      <button class="zoom"><img alt="Volume III — Golden Showers" src="media/golden.webp"></button>
+    </div></div>
+  </section>
+  <section hidden id="the-fix">
+    <div class="guide"><aside><h1><img src="media/fix.webp" alt="The Fix"></h1><small>London &nbsp; / &nbsp; Since winter 2024</small><p>Good coffee and good service. When I find both, the shop earns a spot on my Instagram highlight.</p><a class="cta" id="highlight" href="https://www.instagram.com/stories/highlights/18339768211268910/" target="_blank" rel="noopener">Watch The Fix on Instagram ↗</a>
+    <hr><label>Explore by borough<select id="district"><option value="">All of London</option></select></label><div id="categories" class="filters"></div><div id="results" aria-live="polite"></div></aside>
+    <div class="map"><svg viewBox="0 0 860 660" id="london" aria-label="Interactive map of London boroughs"></svg><div class="tools"><button aria-label="Zoom in">+</button><button aria-label="Zoom out">−</button><button aria-label="Reset London map">⤢</button></div><a class="credit" href="https://github.com/microsoft/fabric-samples/blob/main/docs-samples/real-time-intelligence/london-boroughs.geojson">Borough boundaries © Microsoft</a></div></div>
+  </section>
+</main>
+<footer><span>© Leo Hussain <span id="year"></span></span><div><a href="https://www.instagram.com/leo.hszn/">Instagram ↗</a><a href="https://www.linkedin.com/in/leohussain/">LinkedIn ↗</a><a href="https://github.com/leohussain/">GitHub ↗</a></div></footer>
+<dialog aria-labelledby="dialog-title"><form method="dialog"><button aria-label="Close">×</button></form><div id="content"></div></dialog>
 </body>
 </html>

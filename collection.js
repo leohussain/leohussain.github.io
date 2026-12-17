@@ -11,6 +11,10 @@ const cast = [
    bio:'From a ridge above the tracks, Joe can see the whole job through a circle of glass. Nobody down there can see his face when he takes the shot.'},
   {id:'betty', name:'Colorado Betty', role:'Elizabeth Morgan / Close quarters',
    bio:'There’s a distance at which a rifle becomes a burden. Betty likes to work a little closer than that. Keep an eye on her hands, especially the empty one.'},
+  {id:'hokee', name:'Ho’Kee', role:'The Statesmen / The operator',
+   bio:'A hand on the throttle. An ear to the engine. If Ho’Kee gets the timing wrong, every man waiting along the line will hear the train go by.'},
+  {id:'lamont', name:'Louisiana Lesion', role:'Lamont / The enforcer',
+   bio:'Everyone sees the size of Lamont’s hands. Few notice how long he spends studying a room before he decides where to stand.'},
   {id:'billy', name:'Texas Billy', role:'The former leader',
    bio:'Billy knows what it costs to sit at the head of the table. With George back, he has to decide what he’s willing to pay to keep his seat.'}
 ];

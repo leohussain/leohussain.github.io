@@ -59,6 +59,24 @@ for (const button of all('.zoom')) {
     show('<small id="dialog-title"></small>', 'lightbox');
     content.prepend(img.cloneNode());
     $('#dialog-title').textContent=img.alt;
+    if (button.closest('.stills,.volumes')) {
+      const group=button.closest('.stills') ? all('.stills img') : all('.volumes img');
+      let current=group.indexOf(img);
+      const pager=document.createElement('div');
+      pager.className='browse';
+      pager.innerHTML='<button aria-label="Previous image">←</button><span aria-live="polite"></span><button aria-label="Next image">→</button>';
+      content.append(pager);
+      function change(step) {
+        current=(current+step+group.length)%group.length;
+        const active=group[current];
+        content.querySelector('img').replaceWith(active.cloneNode());
+        $('#dialog-title').textContent=active.alt;
+        pager.querySelector('span').textContent=(current+1)+' / '+group.length;
+      }
+      pager.firstElementChild.onclick=()=>change(-1);
+      pager.lastElementChild.onclick=()=>change(1);
+      change(0);
+    }
     if (button.closest('.maps')) {
       const original = document.createElement('a');
       original.href='https://www.leohussain.com/images/'+img.getAttribute('src').split('/').pop().replace('.webp','.png');
@@ -219,3 +237,8 @@ if(categories.size>1) for(const key of ['',...categories]) {
   $('#categories').append(b);
 }
 renderPlaces();
+
+dialog.addEventListener('keydown',e=>{
+  if (e.key==='ArrowLeft') content.querySelector('.browse button:first-child')?.click();
+  if (e.key==='ArrowRight') content.querySelector('.browse button:last-child')?.click();
+});

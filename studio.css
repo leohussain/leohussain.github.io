@@ -291,3 +291,39 @@ body[data-page=intro] footer{border-top:1px solid var(--line)}
   .insignia{width:min(100%,92svh);justify-self:center}
   #motion{width:32px;height:32px;bottom:5px}
 }
+
+/* The Statesmen and the two seasons */
+.ensemble{width:min(100%,1080px);margin:0 auto 6vw}
+.ensemble img{height:auto}
+#portraits{grid-template-columns:repeat(3,minmax(0,1fr))}
+#portraits img{aspect-ratio:4/5;object-position:center 12%}
+.stills{margin:0 4vw 8vw}
+.frames{display:grid;grid-template-columns:repeat(5,minmax(0,1fr));gap:1vw}
+.frames img{aspect-ratio:9/16;object-fit:cover}
+.volumes img{object-fit:contain}
+aside h1 img{filter:brightness(0) invert(1);mix-blend-mode:normal}
+.lightbox small{margin:8px auto;max-width:90vw}
+.lightbox img{max-height:76svh}
+.browse{display:flex;align-items:center;justify-content:center;gap:18px;font-size:13px}
+.browse button{border:1px solid #fff8;border-radius:50%;width:42px;height:42px;font-size:20px}
+.browse button:hover{background:#fff3}
+@media(max-width:760px){
+  #portraits{grid-template-columns:repeat(2,minmax(0,1fr))}
+  #portraits strong{font-size:3.9vw}
+  .frames{display:flex;gap:12px;overflow-x:auto;scroll-snap-type:x mandatory;padding:5px}
+  .frames button{flex:0 0 65%;scroll-snap-align:start}
+  .stills{margin:0 0 50px}
+  .volumes .gallery{grid-template-columns:repeat(3,minmax(0,1fr));gap:8px}
+  .volumes .zoom:after{display:none}
+}
+
+.booksellers{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:10px;margin:28px 0 0}
+.booksellers a,.booksellers button{display:flex;align-items:center;justify-content:space-between;gap:5px;padding:12px 14px;min-height:56px;border-radius:5px;font-size:clamp(14px,1.12vw,20px);font-weight:bold;letter-spacing:-.025em}
+.booksellers a{background:#f8f7f2;color:#1b1917}
+.booksellers a:hover{background:#ffd0bb}
+.booksellers button:disabled{cursor:default;border:1px solid #ffffff5c;color:#dfdcd6;text-align:left;flex-wrap:wrap}
+.booksellers span{font-size:11px;color:#fec6ab;letter-spacing:0}
+#edition:empty{display:none}
+@media(max-width:1080px) and (min-width:701px),(max-width:510px){
+  .booksellers{grid-template-columns:1fr}
+}

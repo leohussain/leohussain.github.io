@@ -11,16 +11,21 @@ const pageNames = {
 
 function navigate() {
   const hash = location.hash.slice(1);
-  const page = Object.hasOwn(pageNames, hash) ? hash : 'intro';
+  const bookLink = hash === 'read-beside-my-grave';
+  const page = bookLink ? 'art-poetry' : Object.hasOwn(pageNames, hash) ? hash : 'intro';
   if (dialog.open) dialog.close();
   document.body.dataset.page = page;
   document.title = page === 'intro' ? homeTitle : pageNames[page] + ' — Leo Hussain';
   for (const section of all('main > section')) section.hidden = section.id !== page;
   starfield.setActive(page === 'intro');
-  const heading = $('main > section:not([hidden]) h1');
+  const heading = bookLink ? $('#read-beside-my-grave') : $('main > section:not([hidden]) h1');
   heading.tabIndex = -1;
   heading.focus({preventScroll:true});
-  window.scrollTo(0,0);
+  if (bookLink) {
+    heading.scrollIntoView({block: 'start'});
+  } else {
+    window.scrollTo(0,0);
+  }
 }
 window.addEventListener('hashchange',navigate);
 navigate();

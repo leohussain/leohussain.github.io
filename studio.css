@@ -357,3 +357,6 @@ aside h1 img{filter:brightness(0) invert(1);mix-blend-mode:normal}
 .folio{grid-template-columns:repeat(2,minmax(0,1fr));gap:18px 3vw}
 .legend{font-size:clamp(13px,3.4vw,17px)}
 }
+
+.book-jump { display: inline-block; margin-top: .75rem; text-decoration: underline; text-underline-offset: .2em; }
+#read-beside-my-grave { scroll-margin-top: 24px; }

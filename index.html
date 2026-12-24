@@ -6,13 +6,10 @@
   <meta name="description" content="Leo Hussain, London GIS developer, artist and writer. Explore maps, poetry, the illustrated novel Simple Folk and The Fix coffee guide.">
   <title>Leo Hussain — GIS developer, artist &amp; writer</title>
   <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Ccircle cx='16' cy='16' r='15' fill='%23fc5326'/%3E%3C/svg%3E">
-  <link rel="stylesheet" href="vendor/leaflet.css">
   <link rel="stylesheet" href="studio.css">
-  <script defer src="vendor/leaflet.js"></script>
-  <script defer src="boroughs.js"></script>
   <script defer src="collection.js"></script>
   <script defer src="starfield.js"></script>
-  <script defer src="studio.js?v=fix-cafes"></script>
+  <script defer src="studio.js?v=fix-map-release"></script>
 </head>
 <body data-page="intro">
 <canvas id="stars" aria-hidden="true"></canvas>
@@ -49,7 +46,7 @@
       <a href="#geospatial"><img alt="" src="media/river.webp"><svg><use href="#globe"/></svg><span class="number">01</span><div><h2>Geospatial</h2><svg><use href="#arrow"/></svg><span>Maps &amp; applications</span></div></a>
       <a href="#art-poetry"><img alt="" src="media/art-0338.webp"><svg><use href="#art"/></svg><span class="number">02</span><div><h2>Art &amp; Poetry</h2><svg><use href="#arrow"/></svg><span>Illustration &amp; verse</span></div></a>
       <a href="#simple-folk"><img alt="" src="media/statesmen.webp"><svg><use href="#novel"/></svg><span class="number">03</span><div><h2>Simple Folk</h2><svg><use href="#arrow"/></svg><span>An illustrated novel</span></div></a>
-      <a href="#the-fix"><img alt="" src="media/coffee.webp"><svg><use href="#cup"/></svg><span class="number">04</span><div><h2>The Fix</h2><svg><use href="#arrow"/></svg><span>London coffee guide</span></div></a>
+      <a href="/the-fix/"><img alt="" src="media/coffee.webp"><svg><use href="#cup"/></svg><span class="number">04</span><div><h2>The Fix</h2><svg><use href="#arrow"/></svg><span>London coffee guide</span></div></a>
     </div>
   </section>
   <section hidden id="geospatial">
@@ -110,12 +107,6 @@
       <button class="zoom"><img alt="Volume V — Fracture" src="media/fracture.webp"></button>
       <button class="zoom"><img alt="Volume VI — Borrowed Crown" src="media/borrowed.webp"></button>
     </div></div>
-  </section>
-  <section hidden id="the-fix">
-    <div class="guide"><aside><h1><img src="media/fix.webp" alt="The Fix"></h1><small>London coffee guide</small><p>Good coffee and good service. When I find both, the shop earns a spot on my Instagram highlight.</p><a class="cta" id="highlight" href="https://www.instagram.com/stories/highlights/18339768211268910/" target="_blank" rel="noopener">Watch The Fix on Instagram ↗</a>
-    <hr><p id="cafe-status" role="status">Loading cafés…</p>
-    <label for="district">Explore cafés</label><select id="district" disabled><option value="">All cafés</option></select></aside>
-    <div class="map"><div id="london" role="region" aria-label="Interactive map of London cafés"></div><button id="reset-map" disabled>Show all pins</button><span id="tile-status" role="status" hidden>Street map unavailable. Showing boroughs.</span></div></div>
   </section>
 </main>
 <footer><span>© Leo Hussain <span id="year"></span></span><div><a href="https://www.instagram.com/leo.hszn/">Instagram ↗</a><a href="https://www.linkedin.com/in/leohussain/">LinkedIn ↗</a><a href="https://github.com/leohussain/">GitHub ↗</a></div></footer>

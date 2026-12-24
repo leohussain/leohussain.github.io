@@ -5,27 +5,28 @@
   <meta name="viewport" content="width=device-width,initial-scale=1">
   <meta name="description" content="The Fix is Leo Hussain’s guide to coffee in London. Explore café recommendations, orders and directions on the map.">
   <link rel="canonical" href="https://www.leohussain.com/the-fix/">
-  <meta name="theme-color" content="#191612">
+  <meta name="theme-color" content="#f8f2e7">
   <title>The Fix — London coffee guide</title>
   <link rel="stylesheet" href="vendor/maplibre-gl.css">
   <link rel="stylesheet" href="/vendor/leaflet.css">
-  <link rel="stylesheet" href="fix.css">
+  <link rel="stylesheet" href="fix.css?v=guide-header">
   <script defer src="vendor/maplibre-gl.js"></script>
   <script defer src="/vendor/leaflet.js"></script>
-  <script defer src="fix.js"></script>
+  <script defer src="fix.js?v=guide-header"></script>
 </head>
 <body>
-  <header class="topbar">
-    <a class="brand" href="/#home" aria-label="Back to Leo Hussain’s projects"><img src="/media/fix.webp" alt="The Fix"></a>
-    <a class="social" href="https://www.instagram.com/stories/highlights/18339768211268910/" target="_blank" rel="noopener noreferrer">The Fix on Instagram</a>
-  </header>
+  <header class="site-header">
+  <a href="/#intro" class="brand" aria-label="Leo Hussain home"><svg viewBox="0 0 65 32" aria-hidden="true"><path fill="currentColor" d="M7 1h8L10 24h12l-1.5 7H.5zM29 1h8l-2.5 11h11L48 1h8l-6.5 30h-8L44 19H33l-2.5 12h-8z"/><circle fill="#fb5026" cx="59" cy="27" r="4.5"/></svg></a>
+  <span class="clock"><i></i> London, UK &nbsp; <time></time></span>
+  <nav><a class="back" href="/#home">← Index</a><button data-open="about">About</button><button data-open="contact">Contact <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 19 19 5M5 5h14v14"/></svg></button></nav>
+</header>
   <main class="page">
     <section class="masthead" aria-labelledby="heading">
       <div>
         <p class="byline">A LONDON COFFEE GUIDE BY LEO HUSSAIN</p>
         <h1 id="heading">The <em>Fix.</em></h1>
       </div>
-      <p class="intro">Coffee worth going out of your way for. Pick a pin to see what I ordered and where to find it.</p>
+      <div class="intro"><p>Coffee worth going out of your way for. Pick a pin to see what I ordered and where to find it.</p><a class="social" href="https://www.instagram.com/stories/highlights/18339768211268910/" target="_blank" rel="noopener noreferrer">The Fix on Instagram</a></div>
     </section>
     <div class="guide">
       <section class="map-frame" aria-label="Explore London café locations">
@@ -66,5 +67,9 @@
     </div>
   </main>
   <footer class="footer"><span>© Leo Hussain</span><a href="https://www.leohussain.com/">leohussain.com</a></footer>
+  <dialog class="site-dialog" id="about-panel" aria-labelledby="about-title"><form method="dialog"><button aria-label="Close" type="submit">×</button></form><article><small>London, UK</small>
+<h2 id="about-title">About Leo</h2><p>I’m Leo Hussain. I started out in graphic design before studying Geography at King’s College London and GIS at UCL. These days I design and build mapping applications.</p><br>
+<p>Away from the map, I’m usually drawing, writing poetry or working on <em>Simple Folk</em>, my illustrated Western. The coffee is a constant.</p></article></dialog>
+  <dialog class="site-dialog" id="contact-panel" aria-labelledby="contact-title"><form method="dialog"><button aria-label="Close" type="submit">×</button></form><article><small>Get in touch</small><h2 id="contact-title">Contact</h2><p>For geospatial work, find me on LinkedIn. For art, books or a good London coffee tip, send me a message on Instagram.</p><a href="https://www.linkedin.com/in/leohussain/">LinkedIn ↗</a><a href="https://www.instagram.com/leo.hszn/">@leo.hszn ↗</a></article></dialog>
 </body>
 </html>

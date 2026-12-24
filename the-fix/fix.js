@@ -84,7 +84,8 @@ function showMapFallback() {
     L.control.zoom({position: 'topright'}).addTo(fallbackMap);
     for (const item of items) installMarker(item);
     reset.disabled = !items.length;
-    if (active) showCafé(active, 'initial');
+    if (active) showCafé(active, 'restore');
+    else showOverview(true);
   } catch {
     byId('map-fallback').hidden = false;
     reset.disabled = true;
@@ -167,8 +168,8 @@ function showCafé(item, source) {
     label = new maplibregl.Marker({element: caption, anchor: 'bottom', offset: [0, -22]})
       .setLngLat(position).addTo(map);
     if (source !== 'map') {
-      const view = {center: position, zoom: Math.max(map.getZoom(), source === 'initial' ? 12.4 : 13.5)};
-      if (source === 'initial' || reducedMotion.matches) map.jumpTo(view);
+      const view = {center: position, zoom: Math.max(map.getZoom(), source === 'restore' ? 12.4 : 13.5)};
+      if (source === 'restore' || reducedMotion.matches) map.jumpTo(view);
       else map.easeTo({...view, duration: 420});
     }
   }
@@ -179,7 +180,7 @@ function showCafé(item, source) {
       permanent: true, direction: 'top', offset: [0, -9], className: 'fix-leaflet-label'
     }).openTooltip();
     if (source !== 'map') {
-      fallbackMap.setView([café.lat, café.lon], source === 'initial' ? 12.25 : 13.25, {animate: false});
+      fallbackMap.setView([café.lat, café.lon], source === 'restore' ? 12.25 : 13.25, {animate: false});
     }
   }
   if (source === 'map' && matchMedia('(max-width: 700px)').matches) {
@@ -225,21 +226,34 @@ function installMarker(item) {
   }
 }
 
-reset.addEventListener('click', () => {
+function showOverview(immediate = false) {
   if (fallbackMap) {
     const locations = items.filter(item => item.fallbackPin).map(({café}) => [café.lat, café.lon]);
-    if (locations.length > 1) fallbackMap.fitBounds(locations, {padding: [48,48], maxZoom: 13.5});
-    else fallbackMap.setView([centre[1], centre[0]], defaultZoom);
+    if (locations.length > 1) fallbackMap.fitBounds(locations, {padding: [48,48], maxZoom: 13.5, animate: !immediate && !reducedMotion.matches});
+    else fallbackMap.setView(locations[0] || [centre[1], centre[0]], defaultZoom);
     return;
   }
   if (!map) return;
   if (items.length < 2) {
-    map.jumpTo({center: centre, zoom: defaultZoom});
+    const café = items[0]?.café;
+    map.jumpTo({center: café ? [café.lon, café.lat] : centre, zoom: defaultZoom});
     return;
   }
   const bounds = new maplibregl.LngLatBounds();
   for (const {café} of items) bounds.extend([café.lon, café.lat]);
-  map.fitBounds(bounds, {padding: 65, maxZoom: 13.5, duration: reducedMotion.matches ? 0 : 450});
+  map.fitBounds(bounds, {padding: 65, maxZoom: 13.5, duration: immediate || reducedMotion.matches ? 0 : 450});
+}
+reset.addEventListener('click', () => {
+  if (active) {
+    active.fallbackPin?.unbindTooltip();
+    active.markerButton?.setAttribute('aria-pressed', 'false');
+    active.listButton.setAttribute('aria-pressed', 'false');
+    active = undefined;
+  }
+  label?.remove();
+  label = undefined;
+  detail.hidden = true;
+  showOverview();
 });
 
 byId('cafe-search').addEventListener('input', event => {
@@ -267,11 +281,32 @@ async function loadFeed() {
     byId('cafe-search-box').hidden = cafés.length < 5;
     reset.disabled = !map && !fallbackMap;
     status.textContent = '';
-    const featured = items.find(item => item.café.name === 'Prufrock Coffee') || items[0];
-    showCafé(featured, 'initial');
+    showOverview(true);
   } catch {
     status.textContent = 'The café list is temporarily unavailable. Refresh to try again, or view The Fix on Instagram.';
   }
 }
 
 loadFeed();
+
+const headerTime = document.querySelector('.site-header time');
+const londonTime = new Intl.DateTimeFormat('en-GB', {
+  timeZone: 'Europe/London', hour: '2-digit', minute: '2-digit'
+});
+function updateHeaderClock() {
+  const time = londonTime.format(new Date());
+  const [hours, minutes] = time.split(':').map(Number);
+  headerTime.textContent = time;
+  headerTime.parentElement.style.setProperty('--hr', (hours * 30 + minutes / 2 + 180) + 'deg');
+  headerTime.parentElement.style.setProperty('--min', (minutes * 6 + 180) + 'deg');
+}
+updateHeaderClock();
+setInterval(updateHeaderClock, 15000);
+
+for (const trigger of document.querySelectorAll('.site-header [data-open]')) {
+  const dialog = byId(trigger.dataset.open + '-panel');
+  trigger.addEventListener('click', () => dialog.showModal());
+  dialog.addEventListener('click', event => {
+    if (event.target === dialog) dialog.close();
+  });
+}

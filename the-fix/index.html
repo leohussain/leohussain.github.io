@@ -9,10 +9,10 @@
   <title>The Fix — London coffee guide</title>
   <link rel="stylesheet" href="vendor/maplibre-gl.css">
   <link rel="stylesheet" href="/vendor/leaflet.css">
-  <link rel="stylesheet" href="fix.css?v=guide-header">
+  <link rel="stylesheet" href="fix.css?v=mobile-sheet">
   <script defer src="vendor/maplibre-gl.js"></script>
   <script defer src="/vendor/leaflet.js"></script>
-  <script defer src="fix.js?v=guide-header"></script>
+  <script defer src="fix.js?v=mobile-sheet"></script>
 </head>
 <body>
   <header class="site-header">
@@ -38,11 +38,16 @@
           <p>The map is unavailable in this browser. You can still browse the café list and open directions.</p>
         </div>
       </section>
-      <section class="index" aria-labelledby="index-heading">
+      <section class="index" aria-labelledby="index-heading" data-sheet-open="false">
+        <button type="button" class="sheet-toggle" aria-expanded="false" aria-controls="cafe-sheet-body">
+          <span class="sheet-grip" aria-hidden="true"></span>
+          <span class="sheet-summary"><span>The Fix <span class="sheet-index-name">· Café index</span></span><span class="sheet-meta"><span id="sheet-count"></span><span class="sheet-chevron" aria-hidden="true"></span></span></span>
+        </button>
         <div class="index-top">
           <h2 id="index-heading">Café index</h2>
           <span id="cafe-count"></span>
         </div>
+        <div id="cafe-sheet-body" class="sheet-body">
         <p id="feed-status" role="status">Loading cafés…</p>
         <div id="cafe-search-box" hidden>
           <label class="sr-only" for="cafe-search">Search cafés</label>
@@ -63,6 +68,8 @@
             <a id="cafe-instagram" target="_blank" rel="noopener noreferrer" hidden>Instagram story</a>
           </div>
         </article>
+        <a class="sheet-instagram" href="https://www.instagram.com/stories/highlights/18339768211268910/" target="_blank" rel="noopener noreferrer">The Fix on Instagram</a>
+        </div>
       </section>
     </div>
   </main>

@@ -55,6 +55,10 @@ const reducedMotion = matchMedia('(prefers-reduced-motion: reduce)');
 const list = byId('cafe-list');
 const status = byId('feed-status');
 const detail = byId('cafe-detail');
+const mobileGuide = matchMedia('(max-width: 700px)');
+const sheetToggle = document.querySelector('.sheet-toggle');
+const indexPanel = sheetToggle.closest('.index');
+const sheetBody = byId('cafe-sheet-body');
 const reset = byId('map-reset');
 const items = [];
 let map;
@@ -97,7 +101,7 @@ try {
     container: 'map', style: './london-style.json', center: centre, zoom: defaultZoom,
     minZoom: 9, maxZoom: 17.5, maxBounds: [[-0.575, 51.245], [0.34, 51.76]],
     dragRotate: false, pitchWithRotate: false, touchPitch: false,
-    cooperativeGestures: true, attributionControl: false
+    cooperativeGestures: !mobileGuide.matches, attributionControl: false
   });
   map.touchZoomRotate.disableRotation();
   map.addControl(new maplibregl.NavigationControl({showCompass: false}), 'top-right');
@@ -158,6 +162,10 @@ function showCafé(item, source) {
   if (instagramURL) instagram.href = instagramURL;
   else instagram.removeAttribute('href');
   detail.hidden = false;
+  if (mobileGuide.matches) {
+    setSheetOpen(true);
+    sheetBody.scrollTop = 0;
+  }
 
   if (map) {
     const position = [café.lon, café.lat];
@@ -167,8 +175,8 @@ function showCafé(item, source) {
     caption.textContent = café.name;
     label = new maplibregl.Marker({element: caption, anchor: 'bottom', offset: [0, -22]})
       .setLngLat(position).addTo(map);
-    if (source !== 'map') {
-      const view = {center: position, zoom: Math.max(map.getZoom(), source === 'restore' ? 12.4 : 13.5)};
+    if (source !== 'map' || mobileGuide.matches) {
+      const view = {center: position, zoom: Math.max(map.getZoom(), source === 'map' ? map.getZoom() : source === 'restore' ? 12.4 : 13.5)};
       if (source === 'restore' || reducedMotion.matches) map.jumpTo(view);
       else map.easeTo({...view, duration: 420});
     }
@@ -179,12 +187,9 @@ function showCafé(item, source) {
     item.fallbackPin.unbindTooltip().bindTooltip(caption, {
       permanent: true, direction: 'top', offset: [0, -9], className: 'fix-leaflet-label'
     }).openTooltip();
-    if (source !== 'map') {
-      fallbackMap.setView([café.lat, café.lon], source === 'restore' ? 12.25 : 13.25, {animate: false});
+    if (source !== 'map' || mobileGuide.matches) {
+      fallbackMap.setView([café.lat, café.lon], source === 'map' ? fallbackMap.getZoom() : source === 'restore' ? 12.25 : 13.25, {animate: false});
     }
-  }
-  if (source === 'map' && matchMedia('(max-width: 700px)').matches) {
-    detail.scrollIntoView({block: 'nearest', behavior: reducedMotion.matches ? 'auto' : 'smooth'});
   }
 }
 
@@ -253,6 +258,7 @@ reset.addEventListener('click', () => {
   label?.remove();
   label = undefined;
   detail.hidden = true;
+  if (mobileGuide.matches) setSheetOpen(false);
   showOverview();
 });
 
@@ -278,6 +284,7 @@ async function loadFeed() {
     cafés.sort((a, b) => a.name.localeCompare(b.name, 'en-GB'));
     for (const café of cafés) addCafé(café);
     byId('cafe-count').textContent = cafés.length === 1 ? '1 café' : cafés.length + ' cafés';
+    byId('sheet-count').textContent = byId('cafe-count').textContent;
     byId('cafe-search-box').hidden = cafés.length < 5;
     reset.disabled = !map && !fallbackMap;
     status.textContent = '';
@@ -286,6 +293,48 @@ async function loadFeed() {
     status.textContent = 'The café list is temporarily unavailable. Refresh to try again, or view The Fix on Instagram.';
   }
 }
+
+function resizeMap() {
+  map?.resize();
+  fallbackMap?.invalidateSize({pan: false, debounceMoveend: true});
+}
+
+function setSheetOpen(open) {
+  if (indexPanel.dataset.sheetOpen === String(open)) return;
+  if (!open && sheetBody.contains(document.activeElement)) sheetToggle.focus();
+  indexPanel.dataset.sheetOpen = String(open);
+  sheetToggle.setAttribute('aria-expanded', String(open));
+  resizeMap();
+}
+
+let swipeStart;
+let ignoreClickUntil = 0;
+sheetToggle.addEventListener('pointerdown', event => {
+  if (event.pointerType !== 'touch' || !event.isPrimary) return;
+  swipeStart = {id: event.pointerId, x: event.clientX, y: event.clientY};
+  sheetToggle.setPointerCapture(event.pointerId);
+});
+sheetToggle.addEventListener('pointerup', event => {
+  if (swipeStart?.id !== event.pointerId) return;
+  const dx = event.clientX - swipeStart.x;
+  const dy = event.clientY - swipeStart.y;
+  swipeStart = undefined;
+  if (Math.abs(dy) < 28 || Math.abs(dy) <= Math.abs(dx)) return;
+  ignoreClickUntil = performance.now() + 350;
+  setSheetOpen(dy < 0);
+});
+sheetToggle.addEventListener('pointercancel', () => { swipeStart = undefined; });
+sheetToggle.addEventListener('click', event => {
+  if (event.detail && performance.now() < ignoreClickUntil) return;
+  setSheetOpen(indexPanel.dataset.sheetOpen !== 'true');
+});
+indexPanel.addEventListener('keydown', event => {
+  if (event.key === 'Escape' && mobileGuide.matches && indexPanel.dataset.sheetOpen === 'true') {
+    setSheetOpen(false);
+    sheetToggle.focus();
+  }
+});
+new ResizeObserver(resizeMap).observe(byId('map'));
 
 loadFeed();
 

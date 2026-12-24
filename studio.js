@@ -110,44 +110,148 @@ cast.forEach(person=>{
   $('#portraits').append(button);
 });
 
-// Sample neighbourhoods only. No venues or recommendations are implied.
-const samples=[
-  ['Notting Hill',51.511,-.199],['Camden Town',51.539,-.142],
-  ['Soho',51.515,-.139],['Covent Garden',51.511,-.121],
-  ['Shoreditch',51.526,-.078],['London Bridge',51.505,-.087],
-  ['South Kensington',51.495,-.174],['Bermondsey',51.498,-.067]
-];
+const caféFeed = 'https://docs.google.com/spreadsheets/d/e/2PACX-1vQW0DFW6_1-P8M1UJKmLsjZyWORsA4zZBR7l-ux4AFQ6Cgjb1DwH5APhcNnQU9JDT3BGG3vozt-1BAd/pub?gid=2381094&single=true&output=csv';
+
+function parseCaféCSV(text) {
+  const rows = [];
+  let row = [], cell = '', quoted = false;
+  for (let i = 0; i < text.length; i++) {
+    const ch = text[i];
+    if (ch === '"') {
+      if (quoted && text[i + 1] === '"') {
+        cell += '"';
+        i++;
+      } else {
+        quoted = !quoted;
+      }
+    } else if (!quoted && ch === ',') {
+      row.push(cell);
+      cell = '';
+    } else if (!quoted && (ch === '\r' || ch === '\n')) {
+      rows.push([...row, cell]);
+      if (ch === '\r' && text[i + 1] === '\n') i++;
+      row = [];
+      cell = '';
+    } else {
+      cell += ch;
+    }
+  }
+  if (quoted) throw new Error('Incomplete café CSV');
+  if (row.length || cell) rows.push([...row, cell]);
+  return rows;
+}
+
+function readCafés(text) {
+  const [header, ...rows] = parseCaféCSV(text.replace(/^\uFEFF/, ''));
+  const expected = ['Name', 'Neighbourhood', 'Address', 'Location', 'Order', 'Notes', 'Instagram URL'];
+  if (header?.length !== expected.length || !expected.every((key, i) => key === header[i])) {
+    throw new Error('Unexpected café feed columns');
+  }
+  return rows.flatMap(row => {
+    if (row.length !== expected.length) return [];
+    const [name, neighbourhood, address, location, order, notes, instagram] = row.map(cell => cell.trim());
+    const parts = location.split(',').map(part => part.trim());
+    if (!name || parts.length !== 2 || parts.some(part => !part)) return [];
+    const [lat, lon] = parts.map(Number);
+    if (!Number.isFinite(lat) || !Number.isFinite(lon) || Math.abs(lat) > 90 || Math.abs(lon) > 180) return [];
+    return [{name, neighbourhood, address, lat, lon, order, notes, instagram}];
+  });
+}
+
+function caféPopup(café) {
+  const popup = document.createElement('div');
+  const title = document.createElement('strong');
+  title.textContent = café.name;
+  popup.append(title);
+
+  for (const value of [[café.address, café.neighbourhood].filter(Boolean).join(' · '),
+    café.order && 'My order: ' + café.order, café.notes]) {
+    if (!value) continue;
+    const paragraph = document.createElement('p');
+    paragraph.textContent = value;
+    popup.append(paragraph);
+  }
+
+  if (café.instagram) {
+    try {
+      const url = new URL(café.instagram);
+      if (url.protocol === 'https:' &&
+          ['instagram.com', 'www.instagram.com'].includes(url.hostname) &&
+          !url.username && !url.password) {
+        const link = document.createElement('a');
+        link.href = url.href;
+        link.target = '_blank';
+        link.rel = 'noopener noreferrer';
+        link.textContent = 'View on Instagram ↗';
+        popup.append(link);
+      }
+    } catch {
+      // The other café details are still usable when the Instagram URL is invalid.
+    }
+  }
+  return popup;
+}
+
 let london;
 function initLondon(){
   if(location.hash!=='#the-fix')return;
   if(london){london.invalidateSize();return}
   const district=$('#district');
+  const feedStatus=$('#cafe-status');
+  const resetButton=$('#reset-map');
+  const londonCentre=[51.5074,-.1278];
   london=L.map('london',{fadeAnimation:false,minZoom:9,maxZoom:19,maxBounds:[[51.23,-.57],[51.78,.34]],zoomSnap:.25});
   const markers=L.featureGroup().addTo(london);
   const icon=L.divIcon({className:'coffee-pin',iconSize:[36,36],iconAnchor:[18,41],popupAnchor:[0,-42],
     html:'<svg viewBox="0 0 32 32" aria-hidden="true"><use href="#cup"/></svg>'});
-  const pins=samples.map(([name,lat,lon],i)=>{
-    district.add(new Option(name,String(i)));
-    const marker=L.marker([lat,lon],{icon,title:name+' · Sample pin',riseOnHover:true})
-      .bindPopup('<strong>'+name+'</strong><br>Placeholder pin · London<br><a href="'+$('#highlight').href+'" target="_blank" rel="noopener">See the Instagram highlight ↗</a>')
-      .addTo(markers);
-    marker.on('popupopen',()=>district.value=String(i));
-    marker.on('popupclose',()=>{if(district.value===String(i))district.value=''});
-    return marker;
-  });
+  const pins=[];
   function reset(){
     london.closePopup();
     district.value='';
+    if (!pins.length) {
+      london.setView(londonCentre,11,{animate:false});
+      return;
+    }
     london.fitBounds(markers.getBounds(),{paddingTopLeft:[42,85],paddingBottomRight:[42,50],maxZoom:13,animate:false});
   }
   reset();
-  $('#reset-map').onclick=reset;
+  resetButton.onclick=reset;
   district.onchange=()=>{
     if(!district.value)return reset();
     const pin=pins[Number(district.value)];
+    if(!pin)return;
     london.setView(pin.getLatLng(),Math.min(15,london.getMaxZoom()),{animate:false});
     pin.openPopup();
   };
+
+  async function loadCafés(){
+    try {
+      const response=await fetch(caféFeed,{credentials:'omit',cache:'no-cache',signal:AbortSignal.timeout(12000)});
+      if(!response.ok)throw new Error('Café feed unavailable');
+      for(const café of readCafés(await response.text())){
+        const {name,lat,lon}=café;
+        const index=String(pins.length);
+        district.add(new Option(name,index));
+        const marker=L.marker([lat,lon],{icon,alt:name,title:name,riseOnHover:true})
+          .bindPopup(caféPopup(café))
+          .addTo(markers);
+        marker.on('popupopen',()=>district.value=index);
+        marker.on('popupclose',()=>{if(district.value===index)district.value=''});
+        pins.push(marker);
+      }
+      if(!pins.length){
+        feedStatus.textContent='No cafés are published yet.';
+        return;
+      }
+      district.disabled=false;
+      resetButton.disabled=false;
+      feedStatus.textContent='';
+      reset();
+    } catch {
+      feedStatus.textContent='The café list is temporarily unavailable. Refresh to try again, or see The Fix on Instagram.';
+    }
+  }
+  loadCafés();
   new ResizeObserver(()=>{if(!$('#the-fix').hidden)london.invalidateSize()}).observe($('#london'));
   const tiles=L.tileLayer('https://tile.openstreetmap.org/{z}/{x}/{y}.png',{
     attribution:'&copy; <a href="https://www.openstreetmap.org/copyright">OpenStreetMap contributors</a>',maxZoom:19

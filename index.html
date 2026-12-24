@@ -12,7 +12,7 @@
   <script defer src="boroughs.js"></script>
   <script defer src="collection.js"></script>
   <script defer src="starfield.js"></script>
-  <script defer src="studio.js?v=book-link"></script>
+  <script defer src="studio.js?v=fix-cafes"></script>
 </head>
 <body data-page="intro">
 <canvas id="stars" aria-hidden="true"></canvas>
@@ -113,9 +113,9 @@
   </section>
   <section hidden id="the-fix">
     <div class="guide"><aside><h1><img src="media/fix.webp" alt="The Fix"></h1><small>London coffee guide</small><p>Good coffee and good service. When I find both, the shop earns a spot on my Instagram highlight.</p><a class="cta" id="highlight" href="https://www.instagram.com/stories/highlights/18339768211268910/" target="_blank" rel="noopener">Watch The Fix on Instagram ↗</a>
-    <hr><div class="building"><h2>Under construction</h2><p>These pins are placeholders. For my café recommendations, see The Fix on Instagram.</p></div>
-    <label for="district">Explore London</label><select id="district"><option value="">All sample pins</option></select></aside>
-    <div class="map"><div id="london" role="region" aria-label="Interactive London map with sample pins"></div><button id="reset-map">Show all pins</button><span id="tile-status" role="status" hidden>Street map unavailable. Showing boroughs.</span></div></div>
+    <hr><p id="cafe-status" role="status">Loading cafés…</p>
+    <label for="district">Explore cafés</label><select id="district" disabled><option value="">All cafés</option></select></aside>
+    <div class="map"><div id="london" role="region" aria-label="Interactive map of London cafés"></div><button id="reset-map" disabled>Show all pins</button><span id="tile-status" role="status" hidden>Street map unavailable. Showing boroughs.</span></div></div>
   </section>
 </main>
 <footer><span>© Leo Hussain <span id="year"></span></span><div><a href="https://www.instagram.com/leo.hszn/">Instagram ↗</a><a href="https://www.linkedin.com/in/leohussain/">LinkedIn ↗</a><a href="https://github.com/leohussain/">GitHub ↗</a></div></footer>
